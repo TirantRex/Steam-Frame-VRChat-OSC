@@ -20,7 +20,7 @@ Enable Developer Mode on the Frame, then run as the SteamOS user:
 
 ```bash
 curl -fL https://github.com/TirantRex/Steam-Frame-VRChat-OSC/archive/refs/heads/main.tar.gz -o frame-vrchat-osc.tar.gz &&
-tar -xzf osc-tracking.tar.gz &&
+tar -xzf frame-vrchat-osc.tar.gz &&
 bash Steam-Frame-VRChat-OSC-main/install.sh
 ```
 
