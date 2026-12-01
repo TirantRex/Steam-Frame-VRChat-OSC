@@ -37,12 +37,6 @@ flock -n 9 || {
     printf '%s\n' 'An install or uninstall is already running.' >&2
     exit 1
 }
-while IFS= read -r library; do
-    [[ "$library" != *'not found'* ]] || {
-        printf 'Missing library: %s\n' "$library" >&2
-        exit 1
-    }
-done <<<"$libraries"
 
 unit=frame-vrchat-osc.service
 parent="$HOME/.local/share"
