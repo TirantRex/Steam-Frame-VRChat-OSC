@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ "${1:-}" == --help && $# == 1 ]]; then
-    printf '%s\n' 'Usage: bash build.sh' 'Build on aarch64 Linux with g++, curl, and tar; downloads a pinned temporary JDK.'
+    printf '%s\n' 'Usage: bash build.sh' 'Build on aarch64 Linux with curl and tar; downloads a pinned temporary JDK.'
     exit 0
 fi
 [[ $# == 0 ]] || {
@@ -40,11 +40,10 @@ printf '%s  %s\n' '38a9ffaaebbd17d1514e3ecbff5a85b989bb13c551b9e224c7409514eea84
     exit 1
 }
 
-g++ -std=c++17 -O2 -Wall -Wextra -Werror -pthread "$root/helper/frame-eyes.cpp" -o "$work_dir/frame-eyes"
 "$work_dir/jdk/bin/javac" --release 8 -g -d "$work_dir/classes" "$root/helper/FrameNsdHelper.java"
 "$work_dir/jdk/bin/jar" cf "$work_dir/classes.jar" -C "$work_dir/classes" .
 "$work_dir/jdk/bin/java" -cp "$work_dir/r8.jar" com.android.tools.r8.D8 --release --min-api 30 --no-desugaring --output "$work_dir/frame-nsd-helper.jar" "$work_dir/classes.jar"
 
 install -m 755 "$work_dir/frame-eyes" "$root/helper/frame-eyes"
 install -m 644 "$work_dir/frame-nsd-helper.jar" "$root/helper/frame-nsd-helper.jar"
-printf '%s\n' 'Built helper/frame-eyes and helper/frame-nsd-helper.jar.'
+printf '%s\n' 'Built helper/frame-nsd-helper.jar.'

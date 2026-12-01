@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ "${1:-}" == --help ]]; then
-    printf '%s\n' 'Usage: bash uninstall.sh' 'Stop and remove Frame VRChat Tracking.'
+    printf '%s\n' 'Usage: bash uninstall.sh' 'Stop and remove Frame VRChat OSC.'
     exit 0
 fi
 [[ $# == 0 ]] || {
@@ -18,8 +18,8 @@ for dependency in python3 systemctl flock; do
         exit 1
     }
 done
-unit=frame-vrchat-tracking.service
-target="$HOME/.local/share/frame-vrchat-tracking"
+unit=frame-vrchat-osc.service
+target="$HOME/.local/share/frame-vrchat-osc"
 unit_path="$HOME/.config/systemd/user/$unit"
 [[ ! -L "$target" && ! -L "$unit_path" ]] || {
     printf '%s\n' 'Installation paths must not be symbolic links.' >&2
@@ -28,7 +28,7 @@ unit_path="$HOME/.config/systemd/user/$unit"
 export XDG_RUNTIME_DIR="/run/user/$EUID"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
 systemctl --user show-environment >/dev/null
-exec 9>"$XDG_RUNTIME_DIR/frame-vrchat-tracking-install.lock"
+exec 9>"$XDG_RUNTIME_DIR/frame-vrchat-osc-install.lock"
 flock -n 9 || {
     printf '%s\n' 'An install or uninstall is already running.' >&2
     exit 1
@@ -44,7 +44,7 @@ fi
 rm -f -- "$unit_path"
 systemctl --user daemon-reload
 rm -rf -- "$target"
-state="${XDG_STATE_HOME:-$HOME/.local/state}/frame-vrchat-tracking"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/frame-vrchat-osc"
 if [[ -d "$state" && ! -L "$state" ]]; then
     rm -f -- "$state/eyes.log" "$state/eyes.log.1"
     rmdir -- "$state" 2>/dev/null || true

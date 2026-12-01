@@ -1,24 +1,27 @@
-# Steam Frame Eye Tracking for VRChat
+# Steam Frame OSC for VRChat
 
-## One last update
+## Reason for this fork
 
-I started this because OSC wouldn't start in standalone VRChat on my Steam Frame.
-I only wanted to fix OSC, but once I had a workaround, I used it to forward face tracking data, too.
-That grew into this add-on, which runs on the headset and starts automatically with VRChat.
+As of writing the current **bleeding-edge** branch for Lepton causes VRChat to launch to a black screen and then close entirely. This fix still works for the current Stable Lepton branch. 
 
-Since then, Valve has re-enabled Android Network Service Discovery (NSD) in Lepton 3.0.9 so VRChat can start OSC.
-The famous Project Babble also released a [Frame Runtime](https://github.com/Project-Babble/Babble-Frame-Runtime) that offers an on-headset solution.
+This fork is essentially just the parts of the original that route OSC into the game and removes the old C++ eye tracking binary and all references too it. I have tested it with the [SlimeVR-Server](https://github.com/SlimeVR/SlimeVR-Server), specifically the [one from Steam](https://store.steampowered.com/app/3245490/SlimeVR/) and a few forks of the [Babble Frame Runtime](https://github.com/Project-Babble/Babble-Frame-Runtime).
 
-## Original instructions
+
+
+## AI USE DISCLOSURE
+
+Claude 5.5 Sonet was used to remove uneeded code in helper/daemon.py and helper/runtime.py relating to the frame-eye C++ tracking binary, adding lots of comments to the same files to make them a lot easier to read, and to generally point me in the right direction when modifying the install.sh and build.sh scripts. I figured best case scenario this gets fixed by Valve or VRChat in 2 weeks so why not. 
+
+## How to Use:
 
 ### Install
 
 Enable Developer Mode on the Frame, then run as the SteamOS user:
 
 ```bash
-curl -fL https://github.com/Hackebein/Steam-Frame-VRChat-Standalone-Eyetracking/archive/refs/heads/main.tar.gz -o frame-vrchat-eye-tracking.tar.gz &&
-tar -xzf frame-vrchat-eye-tracking.tar.gz &&
-bash Steam-Frame-VRChat-Standalone-Eyetracking-main/install.sh
+curl -fL https://github.com/TirantRex/Steam-Frame-VRChat-OSC/archive/refs/heads/main.tar.gz -o frame-vrchat-osc.tar.gz &&
+tar -xzf osc-tracking.tar.gz &&
+bash Steam-Frame-VRChat-OSC-main/install.sh
 ```
 
 Launch VRChat, enable **Action Menu → Options → OSC → Enabled**.
@@ -27,25 +30,21 @@ After installing or updating, fully close and reopen VRChat.
 ### Uninstall
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Hackebein/Steam-Frame-VRChat-Standalone-Eyetracking/main/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/TirantRex/Steam-Frame-VRChat-OSC/main/uninstall.sh | bash
 ```
 
 or
 
 ```bash
-bash ~/.local/share/frame-vrchat-tracking/uninstall.sh
+bash ~/.local/share/frame-vrchat-osc/uninstall.sh
 ```
 
 ### Build from source
 
 ```bash
-curl -fL https://github.com/Hackebein/Steam-Frame-VRChat-Standalone-Eyetracking/archive/refs/heads/main.tar.gz -o frame-vrchat-eye-tracking.tar.gz &&
-tar -xzf frame-vrchat-eye-tracking.tar.gz &&
-bash Steam-Frame-VRChat-Standalone-Eyetracking-main/build.sh
+curl -fL https://github.com/TirantRex/Steam-Frame-VRChat-OSC/archive/refs/heads/main.tar.gz -o frame-vrchat-osc.tar.gz &&
+tar -xzf frame-vrchat-osc.tar.gz &&
+bash Steam-Frame-VRChat-OSC-main/build.sh
 ```
 
 Run `bash install.sh` to install the rebuilt binaries.
-
----
-
-Tested on Frame with SteamOS 0.4.5, Lepton 3.0.5, and VRChat 2026.3.3.

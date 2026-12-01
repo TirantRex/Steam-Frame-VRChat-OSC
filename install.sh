@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 if [[ "${1:-}" == --help ]]; then
-    printf '%s\n' 'Usage: bash install.sh' 'Install or update Frame VRChat Tracking for this user.'
+    printf '%s\n' 'Usage: bash install.sh' 'Install or update Frame VRChat OSC for this user.'
     exit 0
 fi
 [[ $# == 0 ]] || {
@@ -16,7 +16,7 @@ fi
     printf '%s\n' 'This package requires an aarch64 Steam Frame.' >&2
     exit 1
 }
-for dependency in python3 podman systemctl ldd flock install mktemp; do
+for dependency in python3 podman systemctl flock install mktemp; do
     command -v "$dependency" >/dev/null || {
         printf 'Missing command: %s\n' "$dependency" >&2
         exit 1
@@ -32,13 +32,9 @@ export XDG_RUNTIME_DIR="/run/user/$EUID"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
 systemctl --user show-environment >/dev/null
 podman info --format '{{.Host.Arch}}' >/dev/null
-exec 9>"$XDG_RUNTIME_DIR/frame-vrchat-tracking-install.lock"
+exec 9>"$XDG_RUNTIME_DIR/frame-vrchat-osc-install.lock"
 flock -n 9 || {
     printf '%s\n' 'An install or uninstall is already running.' >&2
-    exit 1
-}
-libraries="$(ldd "$root/helper/frame-eyes" 2>&1)" || {
-    printf '%s\n' "$libraries" >&2
     exit 1
 }
 while IFS= read -r library; do
@@ -48,9 +44,9 @@ while IFS= read -r library; do
     }
 done <<<"$libraries"
 
-unit=frame-vrchat-tracking.service
+unit=frame-vrchat-osc.service
 parent="$HOME/.local/share"
-target="$parent/frame-vrchat-tracking"
+target="$parent/frame-vrchat-osc"
 unit_dir="$HOME/.config/systemd/user"
 unit_path="$unit_dir/$unit"
 [[ ! -L "$target" && ! -L "$unit_path" ]] || {
@@ -58,7 +54,7 @@ unit_path="$unit_dir/$unit"
     exit 1
 }
 install -d -m 755 "$parent" "$unit_dir"
-work_dir="$(mktemp -d "$parent/.frame-vrchat-tracking-install.XXXXXXXX")"
+work_dir="$(mktemp -d "$parent/.frame-vrchat-osc-install.XXXXXXXX")"
 keep_backup=false
 cleanup() {
     if "$keep_backup"; then
@@ -73,7 +69,6 @@ install -d -m 755 "$stage"
 for name in daemon.py runtime.py frame-nsd-helper.jar; do
     install -m 644 "$root/helper/$name" "$stage/$name"
 done
-install -m 755 "$root/helper/frame-eyes" "$stage/frame-eyes"
 for name in uninstall.sh README.md LICENSE; do
     install -m 644 "$root/$name" "$stage/$name"
 done
