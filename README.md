@@ -10,7 +10,7 @@ This fork is essentially just the parts of the original that route OSC into the 
 
 ## AI USE DISCLOSURE
 
-Claude 5.5 Sonet was used to remove uneeded code in helper/daemon.py and helper/runtime.py relating to the frame-eye C++ tracking binary, adding lots of comments to the same files to make them a lot easier to read, and to generally point me in the right direction when modifying the install.sh and build.sh scripts. I figured best case scenario this gets fixed by Valve or VRChat in 2 weeks so why not. 
+Claude 5.5 Sonnet was used to remove uneeded code in helper/daemon.py and helper/runtime.py relating to the frame-eye C++ tracking binary, adding lots of comments to the same files to make them a lot easier to read, and to generally point me in the right direction when modifying the install.sh and build.sh scripts. I figured best case scenario this gets fixed by Valve or VRChat in 2 weeks so why not. 
 
 ## How to Use:
 
